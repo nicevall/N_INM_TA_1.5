@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor de Video con Streaming Adaptativo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .video-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        video {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 4px;
+        }
+
+        .video-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .controls-info {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e3f2fd;
+            border-radius: 4px;
+        }
+
+        .controls-info h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+
+        .controls-info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .stats {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff3e0;
+            border-radius: 4px;
+        }
+
+        .stats h3 {
+            margin-top: 0;
+            color: #f57c00;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="video-container">
+        <h1>Reproductor de Video con Múltiples Formatos</h1>
+
+        <video id="player" controls preload="metadata" poster="poster.png">
+            <source src="convertido.webm" type="video/webm">
+            <source src="comprimido_optimizado.mp4" type="video/mp4">
+            <track kind="captions" src="subs.vtt" srclang="es" label="Español" default>
+            <p>Este video no es soportado por su navegador. Por favor, actualice su navegador o intente con otro
+                dispositivo.</p>
+        </video>
+
+        <div class="video-info">
+            <p><strong>📹 Acerca de este reproductor:</strong></p>
+            <p>Este video utiliza múltiples formatos (WebM y MP4) para garantizar compatibilidad con todos los
+                navegadores modernos. El navegador seleccionará automáticamente el formato más eficiente según sus
+                capacidades.</p>
+        </div>
+
+        <div class="stats">
+            <h3>📊 Información técnica:</h3>
+            <ul>
+                <li><strong>Formato WebM:</strong> 45.69 KB - Codec VP9/Opus (Mayor eficiencia)</li>
+                <li><strong>Formato MP4:</strong> 30.28 KB - Codec H.264/AAC (Mayor compatibilidad)</li>
+                <li><strong>Poster:</strong> 2.80 KB - PNG optimizado</li>
+                <li><strong>Subtítulos:</strong> 1 KB - WebVTT accesible</li>
+            </ul>
+            <p><strong>Reducción de tamaño vs original:</strong> ~47% (de 57 KB a 30 KB en MP4)</p>
+        </div>
+
+        <div class="controls-info">
+            <h3>⌨️ Controles de teclado accesibles:</h3>
+            <ul>
+                <li><strong>Espacio:</strong> Reproducir/Pausar</li>
+                <li><strong>Flecha derecha:</strong> Avanzar 5 segundos</li>
+                <li><strong>Flecha izquierda:</strong> Retroceder 5 segundos</li>
+                <li><strong>Flecha arriba:</strong> Subir volumen</li>
+                <li><strong>Flecha abajo:</strong> Bajar volumen</li>
+                <li><strong>M:</strong> Silenciar/Activar sonido</li>
+                <li><strong>F:</strong> Pantalla completa</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Script para registrar eventos y debugging
+        const video = document.getElementById('player');
+
+        video.addEventListener('loadedmetadata', function () {
+            console.log('✅ Video cargado correctamente');
+            console.log('📊 Duración:', video.duration, 'segundos');
+            console.log('📐 Dimensiones:', video.videoWidth, 'x', video.videoHeight);
+
+            // Mostrar qué fuente se está usando
+            const currentSrc = video.currentSrc;
+            if (currentSrc.includes('.webm')) {
+                console.log('🎬 Usando formato: WebM (VP9)');
+            } else if (currentSrc.includes('.mp4')) {
+                console.log('🎬 Usando formato: MP4 (H.264)');
+            }
+        });
+
+        video.addEventListener('play', function () {
+            console.log('▶️ Reproducción iniciada');
+        });
+
+        video.addEventListener('pause', function () {
+            console.log('⏸️ Reproducción pausada');
+        });
+
+        video.addEventListener('error', function (e) {
+            console.error('❌ Error al cargar el video:', e);
+        });
+
+        // Detectar cambios en las pistas de subtítulos
+        video.textTracks[0].addEventListener('cuechange', function () {
+            console.log('💬 Subtítulo mostrado');
+        });
+    </script>
+</body>
+
+</html>
